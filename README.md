@@ -166,6 +166,8 @@ Available parameters:
 | `distr`       | Distribution of sensitive values within subgroups                | nested list, eg. [[0.5,0.5], [0.5,0.5]] |
 | `gap`         | Number of cores separating individual subgroups within a cluster | int |
 | `clu_ratios`  | Distribution of points across clusters                           | list, eg. [0.1]*10 |
+| `sensitive_assignment`| sensitive group assignment strategy, in ["subgroup","feature_correlated"]| String |
+| `sens_correlation_strengtth`| Strength of correlation for feature-correlated assignment mode| float |
 
 Example:
 
@@ -183,6 +185,11 @@ distr = [[0.9, 0.1],
 ```
 
 which creates two subgroups dominated by different sensitive attribute values.
+
+## Alternative Sensitive-Group Assignment Strategy 
+An alternative method of assigning points to sensitive groups has been added to the generator, in which this assignment is correlated to the feature space directly. To use this setting, pass 'feature_correlated' for the 'sensitive_assignment' parameter in DEBRIS.
+If enabled, we assign sensitive attributes using a probabilistic feature-correlated sampling mechanism. After scaling the feature vectors, we generate a random weight matrix mapping the feature space to the sensitive groups. For each observation, we compute group scores by multiplying its feature vector by the weight matrix and scaling the result by a correlation-strength parameter $\alpha$. A softmax transformation converts these scores into a probability distribution over the sensitive groups, from which the sensitive attribute is sampled categorically. The parameter $\alpha$ controls the strength of the feature-dependent assignment mechanism, ranging from uniform group probabilities at $\alpha=0$ to increasingly concentrated probabilities as $\alpha$ increases.
+Note: this mode does not reproduce the previously presented subgroups-within-clusters structure, and is meant to serve as a baseline for evaluating the impact of this correlation on clustering results.
 
 # Citation
 
