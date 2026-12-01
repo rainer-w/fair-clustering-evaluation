@@ -273,7 +273,7 @@ def main_Rev03(run=True, plot=False):
         plot_line(
             avg_results,
             x="sens_correlation_strength",
-            tick_labels=SENS_STRENGTHS,
+            tick_labels=[0.0,1.0,2.0,4.0],
             path=base_path,
             categorical=False,
             groundtruth_results=gt_results,
