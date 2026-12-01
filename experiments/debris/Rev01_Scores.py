@@ -390,7 +390,7 @@ def run_weighting_ablation(
                         alpha=0.15,
                     )
             
-            ax.set_xlabel(rf"\texttt{{{"Balance weight"}}}")
+            ax.set_xlabel(rf"\texttt{{{"$\lambda$"}}}")
             metric_capitalized = metric.capitalize() if metric != "disco" else "DISCO"
             ax.set_ylabel(rf"\texttt{{{metric_capitalized}}}")
            # ax.set_title(f"Weighting ablation — distribution {distr_index}")
